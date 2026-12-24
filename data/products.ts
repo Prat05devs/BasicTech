@@ -48,6 +48,7 @@ export const PRODUCTS: Product[] = [
     cover: '/uniun-logo.png',
     url: 'https://www.uniun.in/',
     appStoreUrl: 'https://apps.apple.com/in/app/uniun/id6778077321',
+    caseStudyPath: '/work/uniun',
   },
   {
     slug: 'searchex',
@@ -59,6 +60,7 @@ export const PRODUCTS: Product[] = [
     category: 'Search',
     icon: Search,
     outcome: 'More relevant results → more clicks → more revenue.',
+    caseStudyPath: '/work/searchex',
     usedBy: [
       { name: 'Partnr.in', url: 'https://partnr.in/' },
     ],

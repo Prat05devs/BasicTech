@@ -38,12 +38,16 @@ export function getNextProject(slug: string): Project {
 
 // Client engagements with full write-ups, shown on /case-studies (ordered by priority).
 export const CASE_STUDY_SLUGS = [
+  'searchex',
+  'uniun',
   'quality-care-clinics',
   'ha-group',
   'dapper',
   'payroll-studio',
   'inventory-management',
   'praeq',
+  'hillsquills',
+  'axocom',
 ]
 
 export function getCaseStudies(): Project[] {

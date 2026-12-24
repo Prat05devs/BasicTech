@@ -1,11 +1,17 @@
 import { describe, it, expect } from 'vitest'
 import { PROJECTS } from '../constants'
 import {
-  getProjectBySlug, getFeaturedProjects, filterProjects, getNextProject,
+  getProjectBySlug, getFeaturedProjects, filterProjects, getNextProject, getCaseStudies, CASE_STUDY_SLUGS,
   TYPE_LABELS, TAG_LABELS,
 } from './projects'
 
 describe('project helpers', () => {
+  it('resolves every case study slug, leading with Searchex and Uniun', () => {
+    const studies = getCaseStudies()
+    expect(studies.map(p => p.slug)).toEqual(CASE_STUDY_SLUGS)
+    expect(studies.slice(0, 2).map(p => p.slug)).toEqual(['searchex', 'uniun'])
+  })
+
   it('finds a project by slug', () => {
     expect(getProjectBySlug('dapper')?.name).toBe('Dapper')
   })

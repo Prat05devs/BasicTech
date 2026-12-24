@@ -53,6 +53,7 @@ export const CLIENTS: Client[] = [
     location: 'India',
     logo: '/clients/partnr.webp',
     work: 'Searchex — custom search',
+    caseStudyPath: '/work/searchex',
     url: 'https://partnr.in/',
   },
 ];

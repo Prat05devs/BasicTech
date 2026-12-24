@@ -28,6 +28,7 @@ describe('Products', () => {
     expect(screen.getByRole('heading', { level: 3, name: 'Uniun' })).toBeInTheDocument()
     expect(screen.getByText('Live')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /visit uniun\.in/i })).toHaveAttribute('href', 'https://www.uniun.in/')
+    expect(within(feature).getByRole('link', { name: /read the case study/i })).toHaveAttribute('href', '/work/uniun')
     expect(screen.getByRole('link', { name: /app store/i })).toHaveAttribute(
       'href',
       'https://apps.apple.com/in/app/uniun/id6778077321',
@@ -48,7 +49,7 @@ describe('Products', () => {
     expect(within(grid).getByRole('link', { name: 'Partnr.in' })).toHaveAttribute('href', 'https://partnr.in/')
     expect(within(grid).getAllByText('Gopi Steels')).toHaveLength(2)
     const caseStudyHrefs = within(grid).getAllByRole('link', { name: /case study/i }).map((a) => a.getAttribute('href'))
-    expect(caseStudyHrefs).toEqual(['/work/payroll-studio', '/work/inventory-management'])
+    expect(caseStudyHrefs).toEqual(['/work/searchex', '/work/payroll-studio', '/work/inventory-management'])
     fireEvent.click(within(grid).getAllByRole('button', { name: /talk to us/i })[0])
     expect(screen.getByTestId('probe')).toHaveTextContent('open|Product enquiry: Searchex')
   })

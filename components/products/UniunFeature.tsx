@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { STATUS_LABELS, STATUS_STYLES } from '../../data/products';
 
 const PILLARS = [
@@ -128,6 +129,12 @@ export const UniunFeature: React.FC = () => {
           >
             View on GitHub
           </a>
+          <Link
+            to="/work/uniun"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-700 hover:text-slate-900 px-5 py-2.5 border border-slate-200 hover:border-slate-400 rounded-full transition-colors"
+          >
+            Read the case study
+          </Link>
         </div>
       </div>
 
