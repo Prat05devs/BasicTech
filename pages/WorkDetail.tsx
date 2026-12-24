@@ -5,6 +5,7 @@ import { useContact } from '../components/layout/ContactContext';
 import { Seo } from '../components/Seo';
 import { Reveal } from '../components/ui/Reveal';
 import type { ProjectCaseStudyListItem } from '../types';
+import { BuiltWithClaudeBadge, BUILT_WITH } from '../components/work/BuiltWithClaude';
 
 type CaseStudyBody = string | string[];
 type WorkDetailSection = {
@@ -22,6 +23,7 @@ const WorkDetail: React.FC = () => {
   if (!project) return <Navigate to="/" replace />;
 
   const next = getNextProject(project.slug);
+  const tech = project.tech.includes(BUILT_WITH) ? project.tech : [...project.tech, BUILT_WITH];
   const sections: WorkDetailSection[] = [
     { title: 'Project Overview', body: project.caseStudy.overview },
     { title: 'The Challenge', body: project.caseStudy.challenge, items: project.caseStudy.challengeItems },
@@ -54,7 +56,7 @@ const WorkDetail: React.FC = () => {
           name: project.name,
           about: project.vertical,
           url: `https://basictech.in/work/${project.slug}`,
-          keywords: project.tech.join(', '),
+          keywords: tech.join(', '),
         }}
       />
       <div className="container mx-auto px-4 sm:px-5 md:px-6 lg:px-8 xl:px-10 2xl:px-12 max-w-4xl">
@@ -71,6 +73,7 @@ const WorkDetail: React.FC = () => {
                 {TAG_LABELS[t]}
               </span>
             ))}
+            <BuiltWithClaudeBadge />
             {project.year && <span className="text-xs text-slate-400">{project.year}</span>}
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-slate-900 tracking-tight leading-tight mb-3">
@@ -122,7 +125,7 @@ const WorkDetail: React.FC = () => {
         <div className="mt-12">
           <h2 className="text-xs font-semibold tracking-widest text-slate-400 uppercase mb-4">Tech Stack</h2>
           <div className="flex flex-wrap gap-2">
-            {project.tech.map((t, i) => (
+            {tech.map((t) => (
               <span key={t} className="text-xs font-medium py-1 px-3 bg-white border border-slate-200 rounded-full text-slate-600 shadow-sm">{t}</span>
             ))}
           </div>

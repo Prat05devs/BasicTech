@@ -45,6 +45,7 @@ describe('Products', () => {
       expect(within(grid).getByRole('heading', { level: 3, name })).toBeInTheDocument()
     }
     expect(within(grid).getByRole('link', { name: 'Hetvi Lifesciences Pvt Ltd' })).toHaveAttribute('href', 'https://hetvipharma.com/')
+    expect(within(grid).getByRole('link', { name: 'Partnr.in' })).toHaveAttribute('href', 'https://partnr.in/')
     expect(within(grid).getAllByText('Gopi Steels')).toHaveLength(2)
     const caseStudyHrefs = within(grid).getAllByRole('link', { name: /case study/i }).map((a) => a.getAttribute('href'))
     expect(caseStudyHrefs).toEqual(['/work/payroll-studio', '/work/inventory-management'])

@@ -35,3 +35,19 @@ export function getNextProject(slug: string): Project {
   const i = PROJECTS.findIndex(p => p.slug === slug)
   return PROJECTS[(i + 1) % PROJECTS.length]
 }
+
+// Client engagements with full write-ups, shown on /case-studies (ordered by priority).
+export const CASE_STUDY_SLUGS = [
+  'quality-care-clinics',
+  'ha-group',
+  'dapper',
+  'payroll-studio',
+  'inventory-management',
+  'praeq',
+]
+
+export function getCaseStudies(): Project[] {
+  return CASE_STUDY_SLUGS
+    .map(slug => getProjectBySlug(slug))
+    .filter((p): p is Project => p !== undefined)
+}

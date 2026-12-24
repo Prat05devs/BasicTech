@@ -3,21 +3,27 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Instagram, Linkedin } from 'lucide-react';
 import { useContact } from './layout/ContactContext';
+import { COMPANY } from '../data/company';
 
 interface FooterProps {
   onStartConversation: () => void;
 }
 
 const PAGE_LINKS = [
+  { to: '/claude-services', label: 'Claude Services' },
+  { to: '/case-studies', label: 'Case Studies' },
   { to: '/work', label: 'Work' },
-  { to: '/products', label: 'Products' },
+  { to: '/products', label: 'Accelerators' },
   { to: '/infra', label: 'AI Infra' },
   { to: '/team', label: 'Team' },
   { to: '/blog', label: 'Blog' },
   { to: '/engagement', label: 'Engagement' },
+  { to: '/about', label: 'About' },
+  { to: '/contact', label: 'Contact' },
 ];
 
 const LEGAL_LINKS = [
+  { to: '/security-governance', label: 'Security & Governance' },
   { to: '/privacy', label: 'Privacy' },
   { to: '/terms', label: 'Terms' },
   { to: '/cookies', label: 'Cookies' },
@@ -87,8 +93,16 @@ export const Footer: React.FC<FooterProps> = ({ onStartConversation }) => {
           </nav>
 
           <div className="mt-8 sm:mt-10 flex flex-col md:flex-row items-center justify-between border-t border-white/10 pt-6 sm:pt-7 md:pt-8 gap-4 sm:gap-5 md:gap-6">
-            <div className="text-blue-200 text-xs sm:text-sm text-center md:text-left">
-              &copy; {new Date().getFullYear()} Basic Tech. All rights reserved.
+            <div data-testid="legal-footer" className="text-blue-200 text-xs sm:text-sm text-center md:text-left space-y-1">
+              <p>
+                &copy; {new Date().getFullYear()} {COMPANY.legalName} ({COMPANY.brand}). All rights reserved.
+              </p>
+              <p className="text-blue-200/80">Registered Office: {COMPANY.addressSingleLine}</p>
+              <p className="text-blue-200/80">
+                LLPIN: {COMPANY.llpin} · GSTIN: {COMPANY.gstin} ·{' '}
+                <a href={`mailto:${COMPANY.email}`} className="hover:text-white">{COMPANY.email}</a> ·{' '}
+                <a href={COMPANY.phoneHref} className="hover:text-white">{COMPANY.phone}</a>
+              </p>
             </div>
             <div className="flex gap-4 sm:gap-5 md:gap-6">
               <SocialLink icon={Instagram} href="https://www.instagram.com/basictech01/" />

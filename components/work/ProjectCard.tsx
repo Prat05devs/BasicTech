@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Project } from '../../types';
 import { TYPE_LABELS } from '../../lib/projects';
+import { BuiltWithClaudeBadge } from './BuiltWithClaude';
 
 export const ProjectCard: React.FC<{ project: Project }> = ({ project }) => (
   <motion.div
@@ -22,6 +23,7 @@ export const ProjectCard: React.FC<{ project: Project }> = ({ project }) => (
         <span className="absolute top-3 left-3 text-[10px] font-mono tracking-wider uppercase bg-white/90 text-brand-blue px-2 py-1 rounded-sm">
           {TYPE_LABELS[project.type]}
         </span>
+        <BuiltWithClaudeBadge className="absolute top-3 right-3" />
       </div>
       <span className="text-brand-blue font-mono text-[10px] xs:text-xs tracking-wider uppercase">
         {project.vertical}

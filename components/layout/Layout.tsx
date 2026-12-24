@@ -7,11 +7,14 @@ import { ContactModal } from '../ContactModal';
 import { ContactProvider, useContact } from './ContactContext';
 
 const NAV_LINKS = [
+  { to: '/claude-services', label: 'Claude Services' },
+  { to: '/case-studies', label: 'Case Studies' },
   { to: '/work', label: 'Work' },
-  { to: '/products', label: 'Products' },
+  { to: '/products', label: 'Accelerators' },
   { to: '/infra', label: 'AI Infra' },
   { to: '/team', label: 'Team' },
   { to: '/blog', label: 'Blog' },
+  { to: '/about', label: 'About' },
 ];
 
 export const Nav: React.FC = () => {
@@ -34,7 +37,7 @@ export const Nav: React.FC = () => {
         </Link>
 
         {/* Desktop links */}
-        <div className="hidden sm:flex items-center gap-6 pointer-events-auto">
+        <div className="hidden lg:flex items-center gap-5 xl:gap-6 pointer-events-auto">
           {NAV_LINKS.map((l) => (
             <Link key={l.to} to={l.to} className="text-sm font-medium text-slate-700 hover:text-slate-900 transition-colors">
               {l.label}
@@ -52,7 +55,7 @@ export const Nav: React.FC = () => {
         <button
           onClick={() => setMenuOpen((v) => !v)}
           aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-          className="sm:hidden pointer-events-auto p-2 -mr-2 text-slate-800"
+          className="lg:hidden pointer-events-auto p-2 -mr-2 text-slate-800"
         >
           {menuOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
@@ -60,7 +63,7 @@ export const Nav: React.FC = () => {
 
       {/* Mobile panel */}
       {menuOpen && (
-        <div data-testid="mobile-menu" className="sm:hidden relative z-10 pointer-events-auto bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div data-testid="mobile-menu" className="lg:hidden relative z-10 pointer-events-auto bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
           <div className="container mx-auto px-4 py-4 flex flex-col gap-1">
             {NAV_LINKS.map((l) => (
               <Link

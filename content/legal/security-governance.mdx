@@ -1,0 +1,60 @@
+---
+title: "Security & AI Governance"
+date: "2026-12-24"
+excerpt: "How Basic Tech protects client data and governs the Claude-based AI systems we build: data handling, guardrails, evaluations, and compliance."
+---
+
+We build production AI systems on Anthropic's Claude for clients in India, the UAE, and Europe.
+This page explains how we protect client data and keep those systems safe and reliable.
+
+## Data privacy and model training
+
+- We deploy Claude through commercial channels — the Claude API, Claude Team/Enterprise, Amazon
+  Bedrock, Google Cloud Vertex AI, or Microsoft Foundry — under terms where **customer inputs and
+  outputs are not used to train foundation models** by default.
+- When a client needs data to stay inside its own cloud account or region, we deploy Claude
+  through that client's Bedrock, Vertex AI, or Foundry environment.
+- We send models only the data a use case needs, and we redact personal data (PII) before it
+  reaches a model where the use case allows.
+- Client data, credentials, and environments are isolated per engagement, and access is limited
+  to the engineers working on it.
+
+## Guardrails
+
+- **Prompt-injection defences:** untrusted content (documents, web pages, emails) is separated
+  from instructions, and tool calls are limited to an approved set with validated inputs.
+- **Permission-aware retrieval:** RAG systems enforce the client's existing role-based access
+  control, so users only get answers from documents they are allowed to see.
+- **Human-in-the-loop:** actions with financial, legal, or clinical impact require human approval.
+- **Output checks:** responses are checked for policy violations, leaked PII, and unsupported
+  claims before they reach users.
+
+## Evaluations and monitoring
+
+- Every system ships with an evaluation set built with the client, covering accuracy, grounding
+  (hallucination rate), refusal behaviour, and edge cases.
+- Evaluations run before every prompt, retrieval, or model change, so regressions are caught
+  before release.
+- In production we monitor quality, latency, and cost, and log interactions in line with the
+  client's retention policy.
+
+## Regulatory alignment
+
+- **India:** we follow the Digital Personal Data Protection Act, 2023 for personal data we
+  process, including consent, purpose limitation, retention limits, and grievance redressal. See
+  our [Privacy Policy](/privacy).
+- **EU and UAE:** for European and UAE clients we scope data residency, sub-processors, and
+  cross-border transfers in the engagement agreement, in line with the GDPR and UAE data
+  protection law. See our [GDPR page](/gdpr).
+- **Certifications:** we do not currently hold ISO 27001 or SOC 2 certification. We are working
+  towards ISO 27001 and align our internal controls with it in the meantime.
+
+## Model-level security
+
+For security and compliance documentation about Claude itself, see the
+[Anthropic Trust Center](https://trust.anthropic.com/).
+
+## Reporting a security issue
+
+Email [pranav.pandey@basictech.in](mailto:pranav.pandey@basictech.in) with details. We will acknowledge
+your report promptly.

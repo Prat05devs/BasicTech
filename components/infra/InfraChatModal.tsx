@@ -10,7 +10,7 @@ interface Msg {
 
 const MODELS = [
   { id: 'gpt-4o', label: 'GPT-4o (OpenAI)' },
-  { id: 'claude-3.7-sonnet', label: 'Claude 3.7 Sonnet (Anthropic)' },
+  { id: 'claude-sonnet-4-5', label: 'Claude Sonnet 4.5 (Anthropic)' },
   { id: 'gemini-1.5-pro', label: 'Gemini 1.5 Pro (Google)' },
   { id: 'grok-2', label: 'Grok 2 (xAI)' },
   { id: 'llama-3.1-70b-local', label: 'Llama 3.1 70B (local)' },

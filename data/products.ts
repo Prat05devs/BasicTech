@@ -59,6 +59,9 @@ export const PRODUCTS: Product[] = [
     category: 'Search',
     icon: Search,
     outcome: 'More relevant results → more clicks → more revenue.',
+    usedBy: [
+      { name: 'Partnr.in', url: 'https://partnr.in/' },
+    ],
   },
   {
     slug: 'custom-chatbots',

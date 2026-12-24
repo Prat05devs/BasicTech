@@ -17,6 +17,10 @@ import { BLOG } from './data/blog';
 import { RESEARCH_ARTICLES } from './data/researchArticles';
 import Engagement from './pages/Engagement';
 import { ContentPage } from './components/content/ContentPage';
+import About from './pages/About';
+import Contact from './pages/Contact';
+import ClaudeServices from './pages/ClaudeServices';
+import CaseStudies from './pages/CaseStudies';
 
 export const routes: RouteRecord[] = [
   {
@@ -38,6 +42,11 @@ export const routes: RouteRecord[] = [
       { path: 'research', Component: Research },
       { path: 'research/:slug', Component: ResearchArticle, getStaticPaths: () => RESEARCH_ARTICLES.map((e) => `/research/${e.slug}`) },
       { path: 'engagement', Component: Engagement },
+      { path: 'about', Component: About },
+      { path: 'contact', Component: Contact },
+      { path: 'claude-services', Component: ClaudeServices },
+      { path: 'case-studies', Component: CaseStudies },
+      { path: 'security-governance', element: <ContentPage slug="security-governance" /> },
       { path: 'gdpr', element: <ContentPage slug="gdpr" /> },
       { path: 'privacy', element: <ContentPage slug="privacy" /> },
       { path: 'terms', element: <ContentPage slug="terms" /> },

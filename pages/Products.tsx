@@ -10,7 +10,7 @@ const Products: React.FC = () => {
   return (
     <section className="pt-32 pb-24 bg-white min-h-screen">
       <Seo
-        title="Products | Basic Tech"
+        title="Delivery Accelerators | Basic Tech"
         description="Products Basic Tech has built with its clients — Uniun, Searchex, custom chatbots, and demand forecasting tuned for India and Europe."
         canonical="https://basictech.in/products"
         jsonLd={{
@@ -22,13 +22,14 @@ const Products: React.FC = () => {
       />
       <div className="container mx-auto px-4 sm:px-5 md:px-6 lg:px-8 xl:px-10 2xl:px-12">
         <Reveal>
-          <p className="text-xs sm:text-sm font-semibold tracking-widest text-slate-400 uppercase mb-4">Products</p>
+          <p className="text-xs sm:text-sm font-semibold tracking-widest text-slate-400 uppercase mb-4">Delivery Accelerators</p>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-slate-900 tracking-tight mb-4 max-w-2xl">
             Learned in the field. Shipped as products.
           </h1>
           <p className="text-base sm:text-lg text-slate-600 font-light mb-12 max-w-2xl">
             Our forward-deployed teams solve hard problems inside client businesses. When a problem shows up
-            again and again, we turn the solution into a product — so the next client starts further ahead.
+            again and again, we turn the solution into a reusable accelerator, then customise it inside each
+            consulting engagement so the next client gets to production faster.
           </p>
         </Reveal>
 

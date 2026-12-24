@@ -1,0 +1,166 @@
+---
+title: "How We Moved a Live Python Search API to Go, and 1.7 Million Rows With It, on One Small Server"
+date: "2026-12-24"
+excerpt: "One rule kept the migration safe: the Go version must give the same answer as Python, byte for byte. A typical search went from 245 ms to 104 ms on one small server, while we moved 1.7 million rows and changed hosting vendors twice."
+tags: ["go", "python", "migration", "search", "postgres"]
+author: "Basic Tech"
+---
+
+A mechanic needs a clutch plate. They type the request or say it aloud, often in Hindi, Gujarati or a mix of languages, and often misspelt. Our job is to give them the right part for the right bike.
+
+We run the search and the chat assistant that do this. The catalog has about 9,000 products and about 2,200 vehicle entries. The system is built for an app whose users make about 1.25 lakh (125,000) searches a month.
+
+This is the story of how we moved that search from Python to Go, and its data to a new database, while also changing our hosting vendor twice.
+
+## Two slow parts, not one
+
+Our search uses an AI model to understand what a query means, not only which words it has. It runs on a small GPU. When a search like this feels slow, it is easy to blame the model.
+
+So we measured, and found two problems of different kinds.
+
+**The model.** Reading one query took about 35 ms. We tuned how the model runs on the GPU and brought that down to about 10.7 ms, more than three times faster. We did not swap the model for a smaller one. The output of the model stayed identical down to the last bit on all 3,698 texts we compared, and on 3,445 test queries not one result list changed. On the same server, a typical search went from about 245 ms to 183 ms.
+
+**Our own code.** On an earlier GPU test, one search spent about 120 ms in ordinary Python code outside the model. No tuning of the model could touch that part. This is why we moved to Go.
+
+## What we moved, and what we left alone
+
+We did not rewrite everything. We moved the parts that are not AI: the search logic around the model, the answers, login and the updates we receive.
+
+The model and the chat assistant stayed in Python. Go now stands in front and calls Python when it needs them. If the model does not answer for a moment, search still works in a simpler way.
+
+![Before: Python does everything. After: Go does the search logic and calls Python only for the AI model and the assistant.](/blog/before-after.svg)
+
+## One rule: the same, never better
+
+A rewrite is tempting. You see old code, you see odd behaviour, and you want to fix it on the way. We decided not to.
+
+Our rule was simple. Python is the reference. Go must give the same output, byte for byte. If Python does something odd, Go does the same odd thing, and we write it on a list. If the behaviour should change, we change Python first and then port the change. One mismatch stops the merge.
+
+The idea is not ours alone: Anthropic described a similar method for [moving an API from Python to Rust](https://www.anthropic.com/research/migrating-api-to-rust), and we learned from it.
+
+It sounds strict, but it keeps the work clear. "Is this result better?" is a question people can argue about for a long time. "Is this result identical?" has a yes or no answer, and a machine can check it.
+
+## Where two languages quietly disagree
+
+"The same output" sounds easy. Then you meet the last bit of a floating point number.
+
+**Letters are not bytes.** Python counts characters. Go, by default, counts bytes. Here is the Hindi word for clutch:
+
+```
+"क्लच"   Python length: 4    Go length: 12
+```
+
+Every rule that checks the length of a word, or cuts it at a position, can go wrong here. So we did not test a sample of Unicode. We ran all 1,114,112 possible code points through both versions.
+
+**Unicode has edge cases inside its edge cases.** Go's text library follows a [safety rule of the Unicode standard](https://unicode.org/reports/tr15/) that puts an invisible character into very long runs of accents. Python does not. Nobody types 30 accents in a row, but "nobody does that" is not the same as "equal".
+
+**The same logarithm, two answers.** One score uses a logarithm. For about 1 input in 2,000, Go and Python gave results that differed in the very last bit. Neither is wrong: Go's own documentation says that it [does not promise bit-identical math](https://pkg.go.dev/math) on every kind of processor. The cause was a processor instruction that multiplies and adds in one step and rounds once instead of twice. We rebuilt that one function in Go, rounding step by rounding step, and compared it on 3 million inputs. Zero differences.
+
+**Python did not always agree with itself.** Some scores changed in their last digits from one Python process to the next, because Python shuffles the order of its sets with a random seed at every start, and adding decimals in another order gives another last digit. You cannot match a reference that moves. We fixed Python first, then ported it.
+
+## How we proved it
+
+Unit tests check the cases you thought of. We also wanted the ones we had not thought of, so we compared the two versions on recorded data.
+
+![Every query goes to Python and to Go. The same answer goes on, a different one stops the work.](/blog/same-answer.svg)
+
+For the text step alone, we used about 1.9 million recorded lines of input and output. We also replayed 5,005 logged real requests against both versions. All were equal, even the log lines they wrote.
+
+After that we compared the search step by step on 8,973 queries, and full answers on 9,769 queries, with the real model running. All equal.
+
+Two habits helped.
+
+First, we tested the tests. We planted bugs on purpose to see whether the checks would catch them. They did: one tiny bug in the text cleaning pulled the match from 100 % to 99.8 %, and that was enough to stop everything.
+
+Second, we kept customers' text out of the reports. Each mismatch got a fingerprint: the step where it happened, the first byte that differed, and the lengths of both outputs. Mismatches with the same fingerprint were grouped together. We could look for the cause without reading what anyone had typed.
+
+## What Claude did, and what we did not leave to it
+
+We used Claude, Anthropic's AI model, in this work. It helped us port the code, write the tests that compare the two versions, and review the port against the Python line by line. It also went looking for trouble: rare characters, strange numbers, inputs no user would type.
+
+We never took its word that something was correct. An AI can write code that looks right and is wrong in the last digit. So the judge was not a person and not an AI. It was the comparison: the same bytes, or it does not go in. That rule is what made it safe to move fast.
+
+## The result
+
+We measured on one server, with 8 processors, 32 GB of memory and one small GPU. Here is the whole way, from the start to today.
+
+<table>
+  <thead>
+    <tr><th></th><th>Typical search</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Python, before</td><td>about 245 ms</td></tr>
+    <tr><td>Python, with the faster model</td><td>183 ms</td></tr>
+    <tr><td>Go, with the faster model</td><td>104 ms</td></tr>
+    <tr><td><strong>Live today, while the user is typing</strong></td><td><strong>about 80 ms</strong></td></tr>
+  </tbody>
+</table>
+
+The first three rows are the same test on the same server. The last one is the middle value of about 3,600 real searches on the live system. All are times on our server, without the way over the internet.
+
+With the same faster model, the server went from 14 searches a second in Python to 30 in Go.
+
+That is more than twice the searches on the same machine. The Go image is 23 MB.
+
+## Two vendors in three days, without a pause
+
+We did not only change the language. We changed the hosting vendor as well, twice. First from a large global cloud, on a server without a GPU, to a GPU server at a second vendor. Two days later to a third vendor, where the server and a managed Postgres service sit in the same city.
+
+All that time, stock and price updates kept arriving. You cannot ask a few hundred thousand prices to wait.
+
+Changing the address of a service is not a switch. After the change, some phones and networks still use the old address, for up to half an hour in our case. Without care, both servers get requests in that time, and two databases drift apart.
+
+So we did not let that happen. By the second move, this was our routine:
+
+1. Copy the database to the new server while the old one keeps working.
+2. Test the new server on its own address.
+3. Make the **old server pass every request on to the new one**. From this second there is only one place where data is written, whichever address a phone still uses.
+4. Copy the few rows that reached the old server after the first copy. In the first move that was 12 chat messages, 37 request records, 12 updates and 12 stock rows, all in one transaction: all of them or none.
+5. Only then change the address, and let the world catch up in its own time.
+
+```
+late phones  ->  old server  ->  passes it on  ->  new server  ->  one database
+new phones   ------------------------------------>  new server  ->  one database
+```
+
+After the first move we checked that the old server held nothing the new one did not have. Nobody had to stop sending updates for either move.
+
+## Moving 1.7 million rows under a running system
+
+In the second move the data also left the Postgres that we ran ourselves and went into the managed one. About 1.7 million rows: stock, prices, product data and the history of updates.
+
+By database standards that is small, between 1 and 2 GB. Size was never the problem. The problem was that the data does not hold still. Stock and prices change all day, so every copy is out of date the moment it is finished.
+
+**Load first, index later.** We split the database into three parts: the empty tables, the rows, and the indexes. The rows went over as one stream per table with Postgres's own `COPY`, straight from one database into the other, with no file in between. Only then did we build the 34 indexes.
+
+```
+empty tables  ->  COPY, table by table  ->  34 indexes  ->  fresh statistics
+```
+
+The order matters. With the indexes already in place, Postgres would have to update them for every single row. Built at the end, each index is made once, in one pass.
+
+**Make every update safe to repeat.** Each stock and price change carries the time at which it happened at the source. The database accepts it only if it is not older than what it already has. The same update can arrive twice, late or in the wrong order, and the result is the same. That turns "we must not miss a moment" into "we can always send it again".
+
+**Have a second way to be right.** Once a day a full file of stock and prices goes through the same rule and repairs what the live updates missed.
+
+**Count, then trust.** Every table was counted on both sides after its copy. 346,212 prices left, 346,212 arrived. The same for every table we copied in full.
+
+## What we would do better
+
+It was not perfectly smooth. On the day of the last switch there were short gaps in which some calls failed. They lasted minutes, not hours, and the daily file repairs the updates that a gap misses.
+
+We had put great care into proving that the answers were the same. The gaps came from the restarts and settings around the code. The next step is to run the new version beside the old one and then switch over, so that a restart costs nothing. This is planned. It is not done yet.
+
+## What we would tell another team
+
+**Measure before you choose.** The numbers showed two slow parts, and each needed a different fix.
+
+**Move only what needs to move.** The AI parts are still in Python, and that is fine.
+
+**Do not improve while you port.** Keep the two jobs apart, and each becomes easier to check.
+
+**Make the data repairable.** Make updates safe to repeat, and have a way to correct what was missed.
+
+**Let the old server forward.** It is the simplest way to change servers without two versions of the truth.
+
+**Plan the restart as carefully as the code.** That is our next step.

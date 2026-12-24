@@ -47,4 +47,12 @@ export const CLIENTS: Client[] = [
     logo: '/clients/gopi-steels.svg',
     work: 'Payroll Studio · Inventory Management',
   },
+  {
+    name: 'Partnr',
+    industry: 'Two-Wheeler Aftermarket',
+    location: 'India',
+    logo: '/clients/partnr.webp',
+    work: 'Searchex — custom search',
+    url: 'https://partnr.in/',
+  },
 ];

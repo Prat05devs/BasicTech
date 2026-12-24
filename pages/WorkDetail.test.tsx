@@ -18,6 +18,12 @@ function renderAt(path: string) {
 }
 
 describe('WorkDetail', () => {
+  it('marks every project as built with Claude and lists Claude in the tech stack', () => {
+    renderAt('/work/dormhub')
+    expect(screen.getByText('Built with Claude')).toBeInTheDocument()
+    expect(screen.getByText('Claude (Anthropic)')).toBeInTheDocument()
+  })
+
   it('renders the project name and outcome for a known slug', () => {
     renderAt('/work/dapper')
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Dapper')

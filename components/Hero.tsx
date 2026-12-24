@@ -106,9 +106,9 @@ export const Hero: React.FC<HeroProps> = ({ onStartProject }) => {
             transition={{ duration: 0.8, delay: 0.6 }}
             className="text-lg sm:text-xl md:text-2xl text-slate-600 max-w-lg font-light leading-relaxed"
           >
-            Forward-deployed product and engineering teams, embedded inside your business.
+            Enterprise AI consulting, implementation &amp; managed services, built with Claude by forward-deployed teams embedded inside your business.
             <br />
-            <span className="text-base sm:text-lg md:text-xl font-light">What McKinsey and the Big Four did for business strategy, Basic Tech does for software — across India and Europe.</span>
+            <span className="text-base sm:text-lg md:text-xl font-light">What McKinsey and the Big Four did for business strategy, Basic Tech does for software — across India, the UAE, and Europe.</span>
           </motion.p>
 
           <div className="flex flex-wrap items-center gap-4">
